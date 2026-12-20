@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDK PERFUME | متجر العطور الفاخرة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#0f0f11',
+                        charcoal: '#1a1a1f',
+                        royal: {
+                            50: '#fcfaf2',
+                            100: '#f7f0d4',
+                            200: '#eedfa2',
+                            300: '#e2c96c',
+                            400: '#d4af37',
+                            500: '#b89428',
+                            600: '#94731e',
+                        },
+                        cream: '#f8f5f0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8f5f0; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b89428; }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 28px -8px rgba(15, 15, 17, 0.16), 0 4px 12px -4px rgba(212, 175, 55, 0.28);
+        }
+        .bottle-glow {
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+            transition: transform 0.35s ease;
+        }
+        .group:hover .bottle-glow {
+            transform: scale(1.08) translateY(-3px);
+        }
+    </style>
+</head>
+<body class="bg-cream text-obsidian font-sans min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-royal-400/30 text-cream shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-2 sm:gap-3">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-royal-600 via-royal-400 to-royal-200 flex items-center justify-center text-obsidian shadow-lg shrink-0">
+                        <i class="fa-solid fa-gem text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-serif font-bold tracking-widest text-royal-400 leading-none">SDK PERFUME</h1>
+                        <p class="text-[10px] sm:text-[11px] text-gray-300 tracking-wide mt-1">أرقى العطور العالمية والنيش</p>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- WhatsApp Button -->
+                    <a href="https://wa.me/213666028524?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20SDK%20PERFUME%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D8%B7%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9" target="_blank"
+                       class="flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white font-bold px-3 py-2.5 rounded-xl text-xs sm:text-sm transition active:scale-95 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span class="hidden md:inline">واتساب</span>
+                    </a>
+
+                    <!-- Direct Call Button -->
+                    <a href="tel:0666028524" class="flex items-center gap-2 bg-charcoal hover:bg-obsidian border border-royal-400/40 text-royal-300 font-bold px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm transition active:scale-95">
+                        <i class="fa-solid fa-phone-volume text-royal-400"></i>
+                        <span dir="ltr" class="hidden sm:inline">0666028524</span>
+                    </a>
+
+                    <!-- Store Management Button -->
+                    <button onclick="openAdminDashboard()" class="flex items-center gap-1.5 bg-gradient-to-l from-royal-400 to-royal-500 hover:from-royal-300 hover:to-royal-400 text-obsidian font-extrabold px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm transition shadow-md active:scale-95">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span class="hidden sm:inline">إدارة المحل</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-obsidian text-cream overflow-hidden border-b border-royal-400/20">
+        <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:22px_22px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10 text-center">
+            <span class="inline-block px-4 py-1.5 rounded-full border border-royal-400/40 bg-royal-400/10 text-royal-300 text-xs sm:text-sm font-medium mb-4">
+                <i class="fa-solid fa-crown ml-1.5"></i> كتالوج النوتات العطرية الفاخر
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold mb-4 leading-tight">
+                عالم <span class="text-transparent bg-clip-text bg-gradient-to-l from-royal-200 via-royal-400 to-royal-500 font-serif">SDK PERFUME</span>
+            </h2>
+            <p class="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-7">
+                اكتشف تشكيلتنا الواسعة من أرقى العطور العالمية والنيش مع النوتات العطرية الدقيقة لكل عطر. تصفح حسب الفئة أو الفصل واطلب مباشرة عبر واتساب.
+            </p>
+            
+            <!-- Quick Stats -->
+            <div class="inline-flex flex-wrap justify-center gap-5 sm:gap-9 bg-charcoal/90 border border-royal-400/25 rounded-2xl px-6 py-4 backdrop-blur-sm shadow-lg">
+                <div class="text-center">
+                    <div id="stat-total" class="text-2xl font-bold text-royal-400">0</div>
+                    <div class="text-xs text-gray-400">إجمالي العطور</div>
+                </div>
+                <div class="w-px h-8 bg-royal-400/20 hidden sm:block"></div>
+                <div class="text-center">
+                    <div id="stat-men" class="text-2xl font-bold text-royal-400">0</div>
+                    <div class="text-xs text-gray-400">رجالي</div>
+                </div>
+                <div class="w-px h-8 bg-royal-400/20 hidden sm:block"></div>
+                <div class="text-center">
+                    <div id="stat-women" class="text-2xl font-bold text-royal-400">0</div>
+                    <div class="text-xs text-gray-400">نسائي</div>
+                </div>
+                <div class="w-px h-8 bg-royal-400/20 hidden sm:block"></div>
+                <div class="text-center">
+                    <div id="stat-unisex" class="text-2xl font-bold text-royal-400">0</div>
+                    <div class="text-xs text-gray-400">للجنسين</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Search & Filters Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-royal-200/70 p-4 sm:p-6 mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+                <!-- Search Input -->
+                <div class="lg:col-span-5">
+                    <label for="searchInput" class="block text-xs font-bold text-gray-600 mb-2">ابحث باسم العطر، الشركة، أو النوتة العطرية</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-royal-400"></i>
+                        <input type="text" id="searchInput" oninput="applyFilters()" placeholder="مثال: عود، فانيليا، Sauvage، Xerjoff..." 
+                            class="w-full pr-11 pl-4 py-3 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400 focus:ring-2 focus:ring-royal-100 transition">
+                    </div>
+                </div>
+
+                <!-- Gender Filter -->
+                <div class="lg:col-span-3">
+                    <label class="block text-xs font-bold text-gray-600 mb-2">الفئة</label>
+                    <select id="genderFilter" onchange="applyFilters()" class="w-full px-4 py-3 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400 focus:ring-2 focus:ring-royal-100 transition cursor-pointer">
+                        <option value="all">الكل</option>
+                        <option value="رجالي">رجالي</option>
+                        <option value="نسائي">نسائي</option>
+                        <option value="للجنسين">للجنسين</option>
+                    </select>
+                </div>
+
+                <!-- Season Filter -->
+                <div class="lg:col-span-3">
+                    <label class="block text-xs font-bold text-gray-600 mb-2">الفصل / الجو</label>
+                    <select id="seasonFilter" onchange="applyFilters()" class="w-full px-4 py-3 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400 focus:ring-2 focus:ring-royal-100 transition cursor-pointer">
+                        <option value="all">الكل</option>
+                        <option value="صيفي">صيفي ☀️</option>
+                        <option value="شتوي">شتوي ❄️</option>
+                        <option value="خريفي">خريفي 🍂</option>
+                        <option value="ربيعي">ربيعي 🌸</option>
+                        <option value="يصلح لكل الأجواء">يصلح لكل الأجواء ✨</option>
+                    </select>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="lg:col-span-1">
+                    <button onclick="resetFilters()" title="إعادة تعيين الفلاتر" class="w-full py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-bold transition flex items-center justify-center">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Season Pills -->
+            <div class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                <span class="text-xs text-gray-500 font-medium ml-1">تصفية سريعة:</span>
+                <button onclick="setQuickSeason('all')" class="season-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-royal-400 transition" data-season="all">الكل</button>
+                <button onclick="setQuickSeason('صيفي')" class="season-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-700 hover:bg-royal-100 transition" data-season="صيفي">☀️ صيفي</button>
+                <button onclick="setQuickSeason('شتوي')" class="season-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-700 hover:bg-royal-100 transition" data-season="شتوي">❄️ شتوي</button>
+                <button onclick="setQuickSeason('خريفي')" class="season-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-700 hover:bg-royal-100 transition" data-season="خريفي">🍂 خريفي</button>
+                <button onclick="setQuickSeason('ربيعي')" class="season-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-700 hover:bg-royal-100 transition" data-season="ربيعي">🌸 ربيعي</button>
+                <button onclick="setQuickSeason('يصلح لكل الأجواء')" class="season-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-700 hover:bg-royal-100 transition" data-season="يصلح لكل الأجواء">✨ يصلح لكل الأجواء</button>
+            </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <h3 class="text-lg font-bold text-obsidian flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-royal-400 rounded-full inline-block"></span>
+                قائمة العطور المتوفرة
+                <span id="resultsCount" class="text-sm font-normal text-gray-500 mr-1">(0)</span>
+            </h3>
+            <div id="priceModeIndicator" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-obsidian text-royal-300 border border-royal-400/30">
+                <i class="fa-solid fa-eye-slash ml-1"></i> الأسعار مخفية حالياً
+            </div>
+        </div>
+
+        <!-- Perfumes Grid -->
+        <div id="perfumesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Cards dynamically injected -->
+        </div>
+
+        <!-- Load More Button -->
+        <div id="loadMoreWrapper" class="text-center mt-8 hidden">
+            <button onclick="loadMoreItems()" class="px-8 py-3 bg-obsidian hover:bg-charcoal text-royal-400 border border-royal-400/40 rounded-xl text-sm font-bold transition shadow-md">
+                عرض المزيد من العطور
+            </button>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-royal-300">
+            <div class="w-20 h-20 mx-auto bg-royal-50 rounded-full flex items-center justify-center text-royal-400 text-3xl mb-4">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h4 class="text-xl font-bold text-obsidian mb-2">لا توجد نتائج مطابقة</h4>
+            <p class="text-gray-500 text-sm mb-6">جرب البحث باسم آخر أو قم بإزالة الفلاتر لعرض جميع العطور.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 bg-obsidian text-royal-400 rounded-xl text-sm font-bold hover:bg-charcoal transition">
+                عرض الكل
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian text-gray-400 py-8 border-t border-royal-400/20 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-gem text-royal-400"></i>
+                <span class="text-cream font-serif font-bold tracking-wider">SDK PERFUME</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <a href="tel:0666028524" class="hover:text-royal-400 transition flex items-center gap-1.5" dir="ltr">
+                    <i class="fa-solid fa-phone"></i> 0666028524
+                </a>
+                <a href="https://wa.me/213666028524" target="_blank" class="hover:text-green-400 transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> واتساب
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 1. PERFUME DETAILS MODAL ==================== -->
+    <div id="detailsModal" class="fixed inset-0 z-50 hidden bg-obsidian/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeDetailsModal()">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-royal-300/60" onclick="event.stopPropagation()">
+            <div id="detailHeroBg" class="bg-obsidian text-cream p-7 text-center relative border-b border-royal-400/30">
+                <button onclick="closeDetailsModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div id="detailBottleContainer" class="w-28 h-28 mx-auto flex items-center justify-center mb-3"></div>
+                <p id="detailBrand" class="text-royal-300 font-serif uppercase tracking-widest text-xs font-bold mb-1">BRAND</p>
+                <h3 id="detailName" class="text-2xl sm:text-3xl font-extrabold text-cream">Perfume Name</h3>
+            </div>
+
+            <div class="p-6 sm:p-7">
+                <div class="flex flex-wrap justify-center gap-2 mb-5">
+                    <span id="detailGenderBadge" class="px-3 py-1 rounded-lg text-xs font-bold bg-obsidian text-royal-400">للجنسين</span>
+                    <span id="detailSeasonBadge" class="px-3 py-1 rounded-lg text-xs font-bold bg-cream border border-gray-200 text-gray-700">يصلح لكل الأجواء</span>
+                    <span id="detailFamilyBadge" class="px-3 py-1 rounded-lg text-xs font-bold bg-royal-50 border border-royal-200 text-royal-600">شرقي خشبي</span>
+                </div>
+
+                <!-- Olfactory Notes Pyramid -->
+                <div class="bg-cream/80 rounded-2xl p-4 border border-royal-200/70 mb-5">
+                    <h4 class="text-xs font-extrabold text-obsidian mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group text-royal-500"></i> الهرم العطري (النوتات العطرية)
+                    </h4>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-gray-100">
+                            <span class="font-bold text-amber-600 whitespace-nowrap w-16">المقدمة:</span>
+                            <span id="detailTopNotes" class="text-gray-700 font-medium"></span>
+                        </div>
+                        <div class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-gray-100">
+                            <span class="font-bold text-rose-600 whitespace-nowrap w-16">القلب:</span>
+                            <span id="detailHeartNotes" class="text-gray-700 font-medium"></span>
+                        </div>
+                        <div class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-gray-100">
+                            <span class="font-bold text-obsidian whitespace-nowrap w-16">القاعدة:</span>
+                            <span id="detailBaseNotes" class="text-gray-700 font-medium"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Size Selector & Price Box -->
+                <div class="bg-cream rounded-2xl p-4 border border-royal-200/70 mb-5 space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-600 font-bold">اختر حجم القارورة:</span>
+                        <div id="detailSizeButtons" class="flex gap-1.5">
+                            <button type="button" onclick="selectDetailSize('30ml')" class="size-opt px-3 py-1 rounded-lg text-xs font-bold border transition" data-size="30ml">30ml</button>
+                            <button type="button" onclick="selectDetailSize('50ml')" class="size-opt px-3 py-1 rounded-lg text-xs font-bold border transition" data-size="50ml">50ml</button>
+                            <button type="button" onclick="selectDetailSize('100ml')" class="size-opt px-3 py-1 rounded-lg text-xs font-bold border transition" data-size="100ml">100ml</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-royal-200/50">
+                        <span class="text-gray-600 font-bold text-sm">السعر:</span>
+                        <span id="detailPrice" class="text-xl font-extrabold text-royal-600">السعر عند الطلب</span>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Order & Quick Edit -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a id="detailWhatsappBtn" href="#" target="_blank" class="flex-1 py-3.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        طلب عبر واتساب
+                    </a>
+                    <button id="detailEditBtn" class="px-5 py-3.5 bg-obsidian hover:bg-charcoal text-royal-400 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        تعديل
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. ADMIN DASHBOARD MODAL ==================== -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-obsidian/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeAdminDashboard()">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-royal-300/60" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="bg-obsidian text-cream px-6 py-4 flex items-center justify-between border-b border-royal-400/30">
+                <h3 class="text-lg font-bold text-royal-400 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders"></i> لوحة تحكم إدارة المحل
+                </h3>
+                <button onclick="closeAdminDashboard()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="p-4 sm:p-5 bg-cream border-b border-royal-200/70 flex flex-wrap items-center justify-between gap-4">
+                <!-- Price Visibility Toggle -->
+                <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-royal-200 shadow-sm">
+                    <span class="text-xs sm:text-sm font-bold text-obsidian">إظهار الأسعار في الموقع:</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="showPricesToggle" onchange="togglePricesVisibility()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-royal-400"></div>
+                    </label>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="openPerfumeFormModal()" class="px-4 py-2.5 bg-gradient-to-l from-royal-400 to-royal-500 hover:from-royal-300 hover:to-royal-400 text-obsidian font-extrabold rounded-xl text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-plus"></i> إضافة عطر جديد
+                    </button>
+                    <button onclick="resetToDefaultData()" class="px-3 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-xl text-xs transition" title="استعادة القائمة الأصلية">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Search -->
+            <div class="px-5 py-3 bg-white border-b border-gray-100">
+                <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="ابحث داخل لوحة التحكم لتعديل السعر، الحجم، أو النوتات..." class="w-full px-4 py-2.5 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400">
+            </div>
+
+            <!-- Perfumes List Table -->
+            <div class="overflow-y-auto flex-grow p-4 sm:p-5">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b-2 border-royal-200 text-gray-600 text-xs">
+                                <th class="py-3 px-2">العطر والشركة</th>
+                                <th class="py-3 px-2">الفئة / الفصل</th>
+                                <th class="py-3 px-2">الحجم</th>
+                                <th class="py-3 px-2">السعر (د.ج)</th>
+                                <th class="py-3 px-2 text-center">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-gray-100">
+                            <!-- Rows injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. ADD / EDIT PERFUME MODAL ==================== -->
+    <div id="perfumeFormModal" class="fixed inset-0 z-[60] hidden bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closePerfumeFormModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-royal-300" onclick="event.stopPropagation()">
+            <div class="bg-obsidian text-cream px-6 py-4 flex items-center justify-between border-b border-royal-400/30">
+                <h4 id="formModalTitle" class="text-base font-bold text-royal-400">إضافة عطر جديد</h4>
+                <button onclick="closePerfumeFormModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="perfumeForm" onsubmit="savePerfumeForm(event)" class="p-6 space-y-4">
+                <input type="hidden" id="editPerfumeId">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">اسم العطر *</label>
+                        <input type="text" id="inputName" required class="w-full px-3.5 py-2.5 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">الشركة *</label>
+                        <input type="text" id="inputBrand" required class="w-full px-3.5 py-2.5 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">الحجم الافتراضي</label>
+                        <select id="inputSize" class="w-full px-3.5 py-2.5 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400">
+                            <option value="30ml">30ml</option>
+                            <option value="50ml" selected>50ml</option>
+                            <option value="100ml">100ml</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">السعر (د.ج)</label>
+                        <input type="number" id="inputPrice" min="0" placeholder="اتركه 0 للسعر عند الطلب" class="w-full px-3.5 py-2.5 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">الفئة</label>
+                        <select id="inputGender" class="w-full px-3 py-2.5 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400">
+                            <option value="رجالي">رجالي</option>
+                            <option value="نسائي">نسائي</option>
+                            <option value="للجنسين">للجنسين</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">الفصل / الجو</label>
+                        <select id="inputSeason" class="w-full px-3 py-2.5 bg-cream border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-royal-400">
+                            <option value="صيفي">صيفي</option>
+                            <option value="شتوي">شتوي</option>
+                            <option value="خريفي">خريفي</option>
+                            <option value="ربيعي">ربيعي</option>
+                            <option value="يصلح لكل الأجواء">يصلح لكل الأجواء</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-2 border-t border-gray-100">
+                    <h5 class="text-xs font-bold text-royal-600">النوتات العطرية</h5>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">المقدمة (Top Notes)</label>
+                        <input type="text" id="inputTopNotes" placeholder="مثال: برغموت، ليمون، هيل" class="w-full px-3 py-2 bg-cream border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-royal-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">القلب (Heart Notes)</label>
+                        <input type="text" id="inputHeartNotes" placeholder="مثال: ياسمين، قرفة، عسل" class="w-full px-3 py-2 bg-cream border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-royal-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-600 mb-1">القاعدة (Base Notes)</label>
+                        <input type="text" id="inputBaseNotes" placeholder="مثال: عنبر، عود، فانيليا، مسك" class="w-full px-3 py-2 bg-cream border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-royal-400">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+                    <button type="submit" class="flex-1 py-3 bg-gradient-to-l from-royal-400 to-royal-500 text-obsidian font-extrabold rounded-xl text-sm transition shadow-md">
+                        حفظ التغييرات
+                    </button>
+                    <button type="button" onclick="closePerfumeFormModal()" class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl text-sm transition">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 4. DELETE CONFIRMATION MODAL ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-[70] hidden bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl border border-royal-300">
+            <div class="w-14 h-14 mx-auto bg-red-50 text-red-500 rounded-full flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h4 class="text-lg font-bold text-obsidian mb-2">تأكيد الحذف</h4>
+            <p class="text-sm text-gray-500 mb-6">هل أنت متأكد من حذف هذا العطر من القائمة؟</p>
+            <div class="flex items-center gap-3">
+                <button id="confirmDeleteBtn" class="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-sm font-bold transition">نعم، احذف</button>
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-bold transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden bg-obsidian text-royal-400 border border-royal-400/50 px-6 py-3 rounded-2xl shadow-2xl text-sm font-bold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">تم الحفظ بنجاح</span>
+    </div>
+
+    <script>
+        // Color palettes for custom luxury SVG perfume bottles based on fragrance family
+        const FAMILY_STYLES = {
+            oud: { label: 'شرقي عودي', bg: 'from-[#1a0f0a] via-[#2c1a11] to-[#0f0f11]', liquid: '#8b4513', liquidLight: '#d4af37', cap: '#d4af37' },
+            amber: { label: 'عنبر وتوابل', bg: 'from-[#241608] via-[#3a220c] to-[#0f0f11]', liquid: '#c87528', liquidLight: '#f3be6b', cap: '#e2c96c' },
+            gourmand: { label: 'فانيليا وحلو', bg: 'from-[#241715] via-[#38231e] to-[#0f0f11]', liquid: '#b56e52', liquidLight: '#f0c4a8', cap: '#d4af37' },
+            aquatic: { label: 'مائي ومنعش', bg: 'from-[#081c24] via-[#0f3443] to-[#0f0f11]', liquid: '#2b8a9e', liquidLight: '#7ce0f5', cap: '#cbd5e1' },
+            citrus: { label: 'حمضيات وصيفي', bg: 'from-[#1c1a08] via-[#2e2a0c] to-[#0f0f11]', liquid: '#d4af37', liquidLight: '#fef08a', cap: '#d4af37' },
+            floral: { label: 'زهري ناعم', bg: 'from-[#24101a] via-[#381928] to-[#0f0f11]', liquid: '#d46a8c', liquidLight: '#fbcfe8', cap: '#e2c96c' },
+            woody: { label: 'خشبي أروماتيك', bg: 'from-[#111814] via-[#1c2921] to-[#0f0f11]', liquid: '#4c7559', liquidLight: '#a7f3d0', cap: '#d4af37' },
+            musk: { label: 'مسك وباودري', bg: 'from-[#19191f] via-[#272730] to-[#0f0f11]', liquid: '#e5e7eb', liquidLight: '#ffffff', cap: '#d4af37' }
+        };
+
+        // Detailed note database for specific iconic perfumes + smart fallback by name/family
+        const SPECIFIC_NOTES = {
+            "Naxos": { f: 'amber', t: 'برغموت، ليمون، خزامى', h: 'عسل، قرفة، كشمير، ياسمين', b: 'تبغ، فانيليا، حبوب التونكا' },
+            "Alexandria II": { f: 'oud', t: 'قرفة، خزامى، تفاح، خشب الورد', h: 'أرز، زنبق الوادي، ورد', b: 'عود، خشب الصندل، فانيليا، عنبر' },
+            "Erba Pura": { f: 'citrus', t: 'برتقال صقلي، برغموت، ليمون', h: 'فواكه متوسطية ناضجة', b: 'مسك أبيض، فانيليا، عنبر' },
+            "Megamare": { f: 'aquatic', t: 'برغموت، ليمون منعش', h: 'طحالب بحرية، أملاح البحر', b: 'أمبروكسان، أرز، مسك' },
+            "Ombre Nomade": { f: 'oud', t: 'توت العليق، بخور', h: 'ورد، زعفران، إبرة الراعي', b: 'عود، جلد، خشب البتولا، عنبر' },
+            "Baccarat Rouge 540": { f: 'amber', t: 'زعفران، ياسمين', h: 'عنبر الخشب، أمبرغريس', b: 'راتنج التنوب، خشب الأرز' },
+            "Imagination": { f: 'citrus', t: 'سيترون، برغموت كالابريا، برتقال', h: 'زنجبيل نيجيري، قرفة سيلانية، نيرولي', b: 'شاي أسود صيني، أمبروكسان، غاياك' },
+            "L'Immensite": { f: 'aquatic', t: 'جريب فروت، زنجبيل، برغموت', h: 'نوتات مائية، إكليل الجبل، مريمية', b: 'أمبروكسان، عنبر، لابدانوم' },
+            "Pacific Chill": { f: 'citrus', t: 'سيترون، برتقال، نعناع، كشمش أسود', h: 'مشمش، ريحان، ورد مايو', b: 'تين، بلح، مسك ناعم' },
+            "Afternoon Swim": { f: 'citrus', t: 'برتقال صقلي، يوسفي', h: 'برغموت، زنجبيل', b: 'أمبروكسان ناعم' },
+            "Hacivat": { f: 'citrus', t: 'أناناس، جريب فروت، برغموت', h: 'أرز، باتشولي، ياسمين', b: 'طحلب السنديان، أخشاب' },
+            "Layton": { f: 'amber', t: 'تفاح، خزامى، برغموت، يوسفي', h: 'إبرة الراعي، بنفسج، ياسمين', b: 'فانيليا، هيل، خشب الصندل، فلفل' },
+            "Althair": { f: 'gourmand', t: 'قرفة، هيل، زهر البرتقال، برغموت', h: 'فانيليا بوربون، إليمي', b: 'برالين، مسك، أمبروكسان، غاياك' },
+            "Delina Exclusif": { f: 'floral', t: 'ليتشي، كمثرى، برغموت', h: 'ورد تركي، عود، بخور', b: 'فانيليا، عنبر، أخشاب' },
+            "Bianco Latte": { f: 'gourmand', t: 'كراميل، حليب دافئ', h: 'عسل، كومارين', b: 'فانيليا، مسك أبيض' },
+            "Oud Maracuja": { f: 'oud', t: 'باشن فروت، نوتات فاكهية، زعفران', h: 'عود، ورد تركي، بنزوين', b: 'جلد، أكيغالاوود، عنبر، فانيليا' },
+            "Hibiscus Mahajad": { f: 'floral', t: 'كركديه، ورد دمشقي', h: 'فانيليا، نعناع، كشمش أسود', b: 'جلد، أمبريت، قرفة' },
+            "Blue Talisman": { f: 'citrus', t: 'كمثرى، برغموت، يوسفي، زنجبيل', h: 'زهر البرتقال، خشب الجورجي', b: 'أمبروفيكس، مسك، أكيغالاوود' },
+            "Ganymede": { f: 'woody', t: 'يوسفي إيطالي، زعفران', h: 'بنفسج، أوسمانثوس، إيمورتيل', b: 'جلد السويد، أكيغالاوود، مسك' },
+            "Bois Imperial": { f: 'woody', t: 'ريحان تايلاندي، فلفل تيموت', h: 'نجيل الهند، أكيغالاوود', b: 'أمبروكسان، باتشولي' },
+            "Sauvage Extrait": { f: 'woody', t: 'قرفة، جوزة الطيب، هيل، جريب فروت', h: 'خزامى فاخر', b: 'عرق السوس، خشب الصندل، عنبر' },
+            "Dior Homme Intense": { f: 'woody', t: 'خزامى', h: 'سوسن، أمبريت، كمثرى', b: 'أرز فرجينيا، نجيل الهند' },
+            "Khamrah Qahwa": { f: 'gourmand', t: 'قرفة، هيل، زنجبيل', h: 'برالين، فواكه مسكرة، أزهار بيضاء', b: 'قهوة، فانيليا، تونكا، بنزوين' },
+            "Lost Cherry": { f: 'gourmand', t: 'كرز أسود، لوز مر', h: 'كرز حامض، برقوق، ورد تركي', b: 'تونكا، بلسم بيرو، خشب الصندل' },
+            "Oud Satin Mood": { f: 'oud', t: 'ورد بلغاري، بنفسج', h: 'ورد تركي', b: 'عود لاوس، فانيليا، عنبر' },
+            "Aventus": { f: 'citrus', t: 'أناناس، برغموت، كشمش أسود، تفاح', h: 'بتولا، باتشولي، ياسمين، ورد', b: 'مسك، طحلب السنديان، عنبر' },
+            "Black Afgano": { f: 'oud', t: 'نوتات خضراء، قنب', h: 'راتنجات، أخشاب، تبغ، قهوة', b: 'عود، بخور داكن' },
+            "Gris Charnel": { f: 'woody', t: 'تين، شاي أسود، هيل', h: 'سوسن، نجيل الهند', b: 'خشب الصندل، حبوب التونكا' },
+            "Torino 21": { f: 'citrus', t: 'نعناع، ليمون، ريحان، زعتر', h: 'كشمش أسود، خزامى، إكليل الجبل', b: 'مسك، رعي الحمام' },
+            "Good Girl": { f: 'gourmand', t: 'لوز، قهوة، برغموت، ليمون', h: 'مسك الروم، ياسمين سامباك، زهر البرتقال', b: 'تونكا، كاكاو، فانيليا، برالين' },
+            "La Vie Est Belle": { f: 'gourmand', t: 'كشمش أسود، كمثرى', h: 'سوسن، ياسمين، زهر البرتقال', b: 'برالين، فانيليا، باتشولي' },
+            "Libre": { f: 'floral', t: 'خزامى، يوسفي، كشمش أسود', h: 'زهر البرتقال، ياسمين', b: 'فانيليا مدغشقر، مسك، أرز' }
+        };
+
+        // Smart note generator based on name/brand if not in SPECIFIC_NOTES
+        function inferNotesAndFamily(name, brand, gender, season) {
+            if (SPECIFIC_NOTES[name]) {
+                return SPECIFIC_NOTES[name];
+            }
+            const low = (name + ' ' + brand).toLowerCase();
+            if (low.includes('oud') || low.includes('عود') || low.includes('مخلط') || low.includes('interlude') || low.includes('maracuja')) {
+                return { f: 'oud', t: 'زعفران، برغموت، هيل', h: 'ورد، بخور، عود فاخر', b: 'عنبر، خشب الصندل، مسك' };
+            }
+            if (low.includes('vanilla') || low.includes('vanille') || low.includes('latte') || low.includes('candy') || low.includes('sugar') || low.includes('chocolate') || low.includes('marshmallow') || low.includes('pistachio') || low.includes('devotion') || low.includes('cherry') || low.includes('coffee')) {
+                return { f: 'gourmand', t: 'برغموت، لوز، فواكه حلوة', h: 'كراميل، زهر البرتقال، قهوة', b: 'فانيليا، تونكا، مسك ناعم' };
+            }
+            if (low.includes('musk') || low.includes('مسك') || low.includes('poudree') || low.includes('tah') || low.includes('dove') || low.includes('blanc') || low.includes('حامل المسك')) {
+                return { f: 'musk', t: 'نوتات نظيفة، أزهار بيضاء', h: 'مسك أبيض، بودرة ناعمة', b: 'أخشاب كريمية، عنبر شفاف' };
+            }
+            if (low.includes('aqua') || low.includes('acqua') || low.includes('blue') || low.includes('bleu') || low.includes('cool') || low.includes('voyage') || low.includes('sea') || low.includes('marine') || low.includes('swim') || low.includes('horizon')) {
+                return { f: 'aquatic', t: 'نوتات بحرية، برغموت، ليمون', h: 'إكليل الجبل، خزامى، ملح البحر', b: 'أمبروكسان، أخشاب الأرز، مسك' };
+            }
+            if (low.includes('rose') || low.includes('ورد') || low.includes('flora') || low.includes('bloom') || low.includes('gardenia') || low.includes('orchid') || low.includes('chloe') || low.includes('miss dior') || low.includes('jadore') || low.includes('delina') || low.includes('hibiscus')) {
+                return { f: 'floral', t: 'كمثرى، ليتشي، برغموت', h: 'ورد دمشقي، ياسمين، فاوانيا', b: 'مسك أبيض، أرز، فانيليا خفيفة' };
+            }
+            if (low.includes('amber') || low.includes('عنبر') || low.includes('tobacco') || low.includes('leather') || low.includes('cuir') || low.includes('elixir') || low.includes('black') || low.includes('intense') || low.includes('royal') || low.includes('saffron')) {
+                return { f: 'amber', t: 'فلفل وردي، قرفة، زعفران', h: 'عنبر دافئ، جلد ناعم، بخور', b: 'فانيليا، لابدانوم، باتشولي' };
+            }
+            if (season === 'صيفي' || low.includes('citrus') || low.includes('bergamot') || low.includes('lime') || low.includes('soleil') || low.includes('sport') || low.includes('energy') || low.includes('neroli') || low.includes('cedrat')) {
+                return { f: 'citrus', t: 'ليمون، جريب فروت، يوسفي', h: 'زنجبيل، نعناع، زهر البرتقال', b: 'أمبروكسان، مسك أبيض، نجيل الهند' };
+            }
+            return { f: 'woody', t: 'برغموت، هيل، فلفل', h: 'أخشاب الأرز، خزامى، سوسن', b: 'نجيل الهند، عنبر، مسك' };
+        }
+
+        // Generate crisp luxury SVG bottle illustration dynamically
+        function renderBottleSVG(familyKey, sizeClass = 'w-20 h-20') {
+            const st = FAMILY_STYLES[familyKey] || FAMILY_STYLES.amber;
+            const uid = Math.random().toString(36).slice(2, 7);
+            return `
+            <svg class="${sizeClass} bottle-glow" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="liq-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${st.liquidLight}" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="${st.liquid}" stop-opacity="0.95"/>
+                    </linearGradient>
+                    <linearGradient id="cap-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8a6d1c"/>
+                        <stop offset="50%" stop-color="${st.cap}"/>
+                        <stop offset="100%" stop-color="#6b5312"/>
+                    </linearGradient>
+                </defs>
+                <!-- Cap -->
+                <rect x="37" y="10" width="26" height="22" rx="4" fill="url(#cap-${uid})" stroke="#f8f5f0" stroke-opacity="0.25" stroke-width="1"/>
+                <!-- Neck -->
+                <rect x="42" y="32" width="16" height="9" rx="2" fill="#d4af37" fill-opacity="0.8"/>
+                <!-- Glass Outer Bottle -->
+                <rect x="19" y="40" width="62" height="78" rx="14" fill="#ffffff" fill-opacity="0.12" stroke="${st.cap}" stroke-opacity="0.55" stroke-width="1.5"/>
+                <!-- Liquid Inside -->
+                <rect x="23" y="54" width="54" height="60" rx="10" fill="url(#liq-${uid})"/>
+                <!-- Luxury Label -->
+                <rect x="29" y="65" width="42" height="34" rx="4" fill="#0f0f11" fill-opacity="0.88" stroke="${st.cap}" stroke-width="1"/>
+                <line x1="35" y1="76" x2="65" y2="76" stroke="${st.cap}" stroke-width="1.2" stroke-linecap="round"/>
+                <text x="50" y="88" text-anchor="middle" fill="${st.cap}" font-family="serif" font-size="8" font-weight="bold" letter-spacing="1.2">SDK</text>
+                <!-- Glass Highlight -->
+                <path d="M26 48 Q26 46 32 46" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+                <line x1="26" y1="53" x2="26" y2="105" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        // Massive clean perfume catalog (Name & Brand only, no SU/TOP/NIO/*4/007 codes)
+        const RAW_LIST = [
+            ["Naxos", "Xerjoff", "للجنسين", "شتوي"],
+            ["Alexandria II", "Xerjoff", "للجنسين", "شتوي"],
+            ["Bianco Oro", "SDK Collection", "للجنسين", "يصلح لكل الأجواء"],
+            ["Erba Pura", "Sospiro", "للجنسين", "صيفي"],
+            ["Patchouli Arden", "SDK Collection", "للجنسين", "خريفي"],
+            ["Oud Cadenza", "Maison Crivelli", "للجنسين", "شتوي"],
+            ["Bal d'Afrique Absolu", "Byredo", "للجنسين", "ربيعي"],
+            ["Pegasus Royal Essence", "Parfums de Marly", "رجالي", "خريفي"],
+            ["Accento", "Sospiro", "للجنسين", "يصلح لكل الأجواء"],
+            ["Pure Nurasana", "Maison Crivelli", "للجنسين", "ربيعي"],
+            ["Torino 23", "Xerjoff", "للجنسين", "ربيعي"],
+            ["Hibiscus Mahajad", "Maison Crivelli", "للجنسين", "ربيعي"],
+            ["Invictus Parfum", "Rabanne", "رجالي", "يصلح لكل الأجواء"],
+            ["Amyris Femme", "Maison Francis Kurkdjian", "نسائي", "ربيعي"],
+            ["Interlude 53", "Amouage", "رجالي", "شتوي"],
+            ["Terroni", "Orto Parisi", "للجنسين", "شتوي"],
+            ["Nexus", "Gissah", "للجنسين", "يصلح لكل الأجواء"],
+            ["Elves", "Louis Vuitton", "للجنسين", "ربيعي"],
+            ["Soleil Brulant", "Tom Ford", "للجنسين", "صيفي"],
+            ["Desir Toxic Intense", "M. Micallef", "للجنسين", "شتوي"],
+            ["Neroli Nasimba", "Maison Crivelli", "للجنسين", "صيفي"],
+            ["Ombre Nomade", "Louis Vuitton", "للجنسين", "شتوي"],
+            ["Black Stone", "SDK Collection", "رجالي", "شتوي"],
+            ["Bleu de Chanel Exclusive", "Chanel", "رجالي", "يصلح لكل الأجواء"],
+            ["Oud Maracuja", "Maison Crivelli", "للجنسين", "شتوي"],
+            ["Impadia", "BDK Parfums", "للجنسين", "خريفي"],
+            ["Contralto", "Sospiro", "للجنسين", "يصلح لكل الأجواء"],
+            ["Cuir Infrarouge", "Maison Crivelli", "للجنسين", "شتوي"],
+            ["Y Eau de Parfum", "Yves Saint Laurent", "رجالي", "يصلح لكل الأجواء"],
+            ["Santal Pao Rosa", "Guerlain", "للجنسين", "خريفي"],
+            ["Layton", "Parfums de Marly", "رجالي", "يصلح لكل الأجواء"],
+            ["J'adore", "Dior", "نسائي", "ربيعي"],
+            ["Hacivat", "Nishane", "للجنسين", "صيفي"],
+            ["Blonde Amber", "Clive Christian", "للجنسين", "شتوي"],
+            ["Musk Therapy", "Initio", "للجنسين", "يصلح لكل الأجواء"],
+            ["Caden", "Omanluxury", "للجنسين", "شتوي"],
+            ["Tygar", "Bvlgari", "رجالي", "صيفي"],
+            ["Santal 33", "Le Labo", "للجنسين", "خريفي"],
+            ["Valentina", "Valentino", "نسائي", "ربيعي"],
+            ["Gntonic", "M. Micallef", "للجنسين", "صيفي"],
+            ["Fantasmagory", "Louis Vuitton", "للجنسين", "ربيعي"],
+            ["Il Padrino", "Sospiro", "رجالي", "خريفي"],
+            ["Carlisle", "Parfums de Marly", "رجالي", "شتوي"],
+            ["Acqua di Gio Elixir", "Giorgio Armani", "رجالي", "يصلح لكل الأجواء"],
+            ["دلع البنات", "حامل المسك", "نسائي", "يصلح لكل الأجواء"],
+            ["Oriana", "Parfums de Marly", "نسائي", "ربيعي"],
+            ["Buveur de Vent", "Liquides Imaginaires", "للجنسين", "خريفي"],
+            ["Musk Roman", "SDK Collection", "للجنسين", "يصلح لكل الأجواء"],
+            ["Oud Soltan", "حامل المسك", "للجنسين", "شتوي"],
+            ["Flora Gorgeous Gardenia Intense", "Gucci", "نسائي", "ربيعي"],
+            ["Megamare", "Orto Parisi", "للجنسين", "صيفي"],
+            ["مسك الطهارة الخاص", "SDK Collection", "نسائي", "يصلح لكل الأجواء"],
+            ["احلام العرب", "حامل المسك", "للجنسين", "يصلح لكل الأجواء"],
+            ["Matiere Noire", "Louis Vuitton", "نسائي", "خريفي"],
+            ["Spiky Muse", "Ex Nihilo", "للجنسين", "ربيعي"],
+            ["Vibrato", "Sospiro", "للجنسين", "صيفي"],
+            ["Bitter Peach", "Tom Ford", "للجنسين", "خريفي"],
+            ["Carmina", "Creed", "نسائي", "خريفي"],
+            ["Escapade Gourmande", "Maison Mataha", "للجنسين", "شتوي"],
+            ["L'Immensite", "Louis Vuitton", "رجالي", "صيفي"],
+            ["Bergamask", "Orto Parisi", "للجنسين", "صيفي"],
+            ["Etoile Filante", "Louis Vuitton", "نسائي", "ربيعي"],
+            ["مسك الغزال الاسود", "SDK Collection", "رجالي", "شتوي"],
+            ["Amber Labdanum Cologne Intense", "Jo Malone", "للجنسين", "شتوي"],
+            ["Delina Exclusif", "Parfums de Marly", "نسائي", "ربيعي"],
+            ["Sky Horizon", "Gissah", "للجنسين", "صيفي"],
+            ["Gucci Guilty Absolu de Parfum", "Gucci", "رجالي", "خريفي"],
+            ["Kirke Overdose", "Tiziana Terenzi", "للجنسين", "صيفي"],
+            ["1872 For Men", "Clive Christian", "رجالي", "ربيعي"],
+            ["Vanilla Powder", "Matiere Premiere", "للجنسين", "شتوي"],
+            ["Velvet Zafferano", "Dolce & Gabbana", "للجنسين", "شتوي"],
+            ["Gris Montaigne", "Dior", "للجنسين", "يصلح لكل الأجواء"],
+            ["Elysium Cologne", "Roja Dove", "رجالي", "صيفي"],
+            ["The Hope (الأمل)", "SDK Collection", "للجنسين", "يصلح لكل الأجواء"],
+            ["Aventus 10th Anniversary", "Creed", "رجالي", "يصلح لكل الأجواء"],
+            ["Ombre Leather", "Tom Ford", "للجنسين", "شتوي"],
+            ["Ambre Chromatique", "Maison Crivelli", "للجنسين", "شتوي"],
+            ["Bianco Latte", "Giardini di Toscana", "للجنسين", "شتوي"],
+            ["Rosa Nobile", "Acqua di Parma", "نسائي", "ربيعي"],
+            ["Coffee Break", "Maison Margiela", "للجنسين", "خريفي"],
+            ["Tuscan Leather", "Tom Ford", "للجنسين", "شتوي"],
+            ["Moonlight Patchouli", "Van Cleef & Arpels", "للجنسين", "خريفي"],
+            ["Cherry Ambition", "The 7 Virtues", "نسائي", "خريفي"],
+            ["Venom Incarnat", "Stephane Humbert Lucas", "للجنسين", "شتوي"],
+            ["Dans la Peau", "Louis Vuitton", "نسائي", "خريفي"],
+            ["Jazz Club", "Maison Margiela", "رجالي", "شتوي"],
+            ["Sauvage Extrait", "Dior", "رجالي", "شتوي"],
+            ["Envy Me", "Gucci", "نسائي", "ربيعي"],
+            ["Passage d'Enfer", "L'Artisan Parfumeur", "للجنسين", "خريفي"],
+            ["Black Guava", "Borntostandout", "للجنسين", "صيفي"],
+            ["Wanted Forever Absolu", "Azzaro", "رجالي", "شتوي"],
+            ["Les Sables Roses", "Louis Vuitton", "للجنسين", "شتوي"],
+            ["Maraschino", "Sospiro", "للجنسين", "ربيعي"],
+            ["Drunk Lovers", "Borntostandout", "للجنسين", "شتوي"],
+            ["A la Rose", "Maison Francis Kurkdjian", "نسائي", "ربيعي"],
+            ["Wanted Forever Elixir", "Azzaro", "رجالي", "شتوي"],
+            ["Amber Levant", "Louis Vuitton", "للجنسين", "شتوي"],
+            ["Ganymede", "Marc-Antoine Barrois", "للجنسين", "يصلح لكل الأجواء"],
+            ["Secret Sucre", "Molinard", "نسائي", "شتوي"],
+            ["Costa Azzurra", "Tom Ford", "للجنسين", "صيفي"],
+            ["Rouge Malachite", "Giorgio Armani", "للجنسين", "ربيعي"],
+            ["Althair", "Parfums de Marly", "رجالي", "شتوي"],
+            ["Imagination", "Louis Vuitton", "رجالي", "صيفي"],
+            ["Oud Couture", "Carolina Herrera", "للجنسين", "شتوي"],
+            ["Osmanthus", "Acqua di Parma", "للجنسين", "ربيعي"],
+            ["Rosendo Mateu N°8", "Rosendo Mateu", "للجنسين", "خريفي"],
+            ["Tobacolor", "Dior", "للجنسين", "شتوي"],
+            ["Amir El Oud", "SDK Collection", "رجالي", "شتوي"],
+            ["1 Million Royal", "Rabanne", "رجالي", "شتوي"],
+            ["Interlude", "Amouage", "رجالي", "شتوي"],
+            ["Eau Parfumee au The Noir", "Bvlgari", "للجنسين", "خريفي"],
+            ["Blue Talisman", "Ex Nihilo", "للجنسين", "صيفي"],
+            ["Wulong Cha", "Nishane", "للجنسين", "صيفي"],
+            ["Black Saffron", "Byredo", "للجنسين", "خريفي"],
+            ["When the Rain Stops", "Maison Margiela", "للجنسين", "ربيعي"],
+            ["Baccarat Rouge 540", "Maison Francis Kurkdjian", "للجنسين", "يصلح لكل الأجواء"],
+            ["Greenwich Village", "Bond No. 9", "للجنسين", "يصلح لكل الأجواء"],
+            ["Saharian Wind", "Mancera", "للجنسين", "خريفي"],
+            ["French Leather", "Memo Paris", "للجنسين", "خريفي"],
+            ["Man in Black", "Bvlgari", "رجالي", "شتوي"],
+            ["Cicuta", "V Canto", "للجنسين", "خريفي"],
+            ["Sauvage Eau Forte", "Dior", "رجالي", "يصلح لكل الأجواء"],
+            ["Akoya", "Gissah", "للجنسين", "صيفي"],
+            ["Stronger With You Tobacco", "Emporio Armani", "رجالي", "شتوي"],
+            ["Torino 25", "Xerjoff", "للجنسين", "يصلح لكل الأجواء"],
+            ["Poppy & Barley", "Jo Malone", "نسائي", "ربيعي"],
+            ["Feve Gourmande", "Guerlain", "للجنسين", "شتوي"],
+            ["Devil Tender", "Ex Nihilo", "نسائي", "ربيعي"],
+            ["Scandal Pour Homme Elixir", "Jean Paul Gaultier", "رجالي", "شتوي"],
+            ["Fuel For Life", "Diesel", "رجالي", "يصلح لكل الأجواء"],
+            ["Soltan Khalidj", "Banafea", "رجالي", "شتوي"],
+            ["Velvet Desert Oud", "Dolce & Gabbana", "للجنسين", "شتوي"],
+            ["Kalan", "Parfums de Marly", "للجنسين", "شتوي"],
+            ["Marshmallow", "Kayali", "نسائي", "شتوي"],
+            ["Armani Code EDP", "Giorgio Armani", "رجالي", "خريفي"],
+            ["Blue Moon Ginger Dash", "Kilian", "للجنسين", "صيفي"],
+            ["Tubereuse Astrale", "Maison Crivelli", "للجنسين", "خريفي"],
+            ["Boss The Scent", "Hugo Boss", "رجالي", "خريفي"],
+            ["Rehab", "Initio", "للجنسين", "خريفي"],
+            ["Souffle de Soie", "Dior", "نسائي", "ربيعي"],
+            ["Aventus", "Creed", "رجالي", "يصلح لكل الأجواء"],
+            ["Lacoste Blanc", "Lacoste", "رجالي", "صيفي"],
+            ["Azaran", "Bvlgari", "رجالي", "خريفي"],
+            ["Libre", "Yves Saint Laurent", "نسائي", "يصلح لكل الأجواء"],
+            ["La Nuit de L'Homme", "Yves Saint Laurent", "رجالي", "خريفي"],
+            ["Synergy", "Scentologia", "للجنسين", "يصلح لكل الأجواء"],
+            ["Bois d'Argent", "Dior", "للجنسين", "يصلح لكل الأجواء"],
+            ["Eden Sparkling Lychee", "Kayali", "نسائي", "صيفي"],
+            ["Perseus", "Parfums de Marly", "رجالي", "صيفي"],
+            ["Black Mango", "Borntostandout", "للجنسين", "صيفي"],
+            ["Allure Homme Sport Superleggera", "Chanel", "رجالي", "صيفي"],
+            ["Phantom in Red Elixir", "Rabanne", "رجالي", "شتوي"],
+            ["Myriad", "Louis Vuitton", "للجنسين", "شتوي"],
+            ["Candy Rock Sugar", "Kayali", "نسائي", "شتوي"],
+            ["Eden Juicy Apple", "Kayali", "نسائي", "صيفي"],
+            ["Musk Aswad", "SDK Collection", "رجالي", "شتوي"],
+            ["Stronger With You Intensely", "Emporio Armani", "رجالي", "شتوي"],
+            ["Torino 21", "Xerjoff", "للجنسين", "صيفي"],
+            ["Santal Boise", "Van Cleef & Arpels", "للجنسين", "خريفي"],
+            ["La Roue de la Fortune", "Dolce & Gabbana", "نسائي", "ربيعي"],
+            ["Isparta 26", "Pierre Guillaume", "للجنسين", "خريفي"],
+            ["Summer Hammer", "Lorenzo Pazzaglia", "للجنسين", "صيفي"],
+            ["Prada Paradigme", "Prada", "رجالي", "يصلح لكل الأجواء"],
+            ["Black Afgano", "Nasomatto", "للجنسين", "شتوي"],
+            ["Oud", "John Varvatos", "رجالي", "شتوي"],
+            ["Symphony", "Louis Vuitton", "للجنسين", "صيفي"],
+            ["Fame in Love Elixir", "Rabanne", "نسائي", "شتوي"],
+            ["Kolada Extrait", "Kajal", "للجنسين", "صيفي"],
+            ["Ruby", "Kajal", "للجنسين", "خريفي"],
+            ["Almaz", "Kajal", "للجنسين", "يصلح لكل الأجواء"],
+            ["Devotion", "Dolce & Gabbana", "نسائي", "خريفي"],
+            ["Afternoon Swim", "Louis Vuitton", "للجنسين", "صيفي"],
+            ["Kirke", "Tiziana Terenzi", "للجنسين", "صيفي"],
+            ["Silky Woods", "Goldfield & Banks", "للجنسين", "خريفي"],
+            ["Fior di Loto", "Tesori d'Oriente", "نسائي", "يصلح لكل الأجواء"],
+            ["Rose Saltifolia", "Maison Crivelli", "للجنسين", "صيفي"],
+            ["Smoking Hot", "Kilian", "للجنسين", "شتوي"],
+            ["Le Beau Paradise Garden", "Jean Paul Gaultier", "رجالي", "صيفي"],
+            ["Peche Mirage", "Guerlain", "للجنسين", "ربيعي"],
+            ["1 Million", "Rabanne", "رجالي", "شتوي"],
+            ["Purpose 50", "Amouage", "للجنسين", "خريفي"],
+            ["City of Stars", "Louis Vuitton", "للجنسين", "صيفي"],
+            ["Musk Bouquet 27", "Kayali", "نسائي", "ربيعي"],
+            ["Kissing Burns 6.4 Calories", "Kilian", "للجنسين", "شتوي"],
+            ["Cedrat Intense", "Mancera", "للجنسين", "صيفي"],
+            ["Le Parfum Royal", "Elie Saab", "نسائي", "خريفي"],
+            ["Never Ending Summer", "Maison Margiela", "للجنسين", "صيفي"],
+            ["Chocolate Makes Me Happy", "Unique'e Luxury", "للجنسين", "شتوي"],
+            ["Dark Lord", "Kilian", "رجالي", "شتوي"],
+            ["Lamar", "Kajal", "للجنسين", "يصلح لكل الأجواء"],
+            ["Athalia", "Parfums de Marly", "نسائي", "خريفي"],
+            ["Le Beau Flower", "Jean Paul Gaultier", "رجالي", "ربيعي"],
+            ["Musk Latte 41", "Kayali", "للجنسين", "شتوي"],
+            ["Scandal Pour Homme Absolu", "Jean Paul Gaultier", "رجالي", "شتوي"],
+            ["Y Iced Cologne", "Yves Saint Laurent", "رجالي", "صيفي"],
+            ["Teriaq", "Lattafa", "للجنسين", "شتوي"],
+            ["Cloud", "Ariana Grande", "نسائي", "يصلح لكل الأجواء"],
+            ["Oud Wood", "Tom Ford", "للجنسين", "خريفي"],
+            ["Fahrenheit 32", "Dior", "رجالي", "شتوي"],
+            ["Colonia Il Profumo", "Acqua di Parma", "للجنسين", "صيفي"],
+            ["Azzaro Wanted", "Azzaro", "رجالي", "يصلح لكل الأجواء"],
+            ["Invictus Elixir", "Rabanne", "رجالي", "شتوي"],
+            ["Allure Homme Edition Blanche", "Chanel", "رجالي", "صيفي"],
+            ["Amberful", "Mancera", "للجنسين", "خريفي"],
+            ["Rose Royal 31", "Kayali", "للجنسين", "خريفي"],
+            ["Pacific Chill", "Louis Vuitton", "للجنسين", "صيفي"],
+            ["Oud Satin Mood", "Maison Francis Kurkdjian", "للجنسين", "شتوي"],
+            ["Eros Najim", "Versace", "رجالي", "شتوي"],
+            ["Oudgasm Chocolate Oud", "Kayali", "للجنسين", "شتوي"],
+            ["Erba Gold", "Xerjoff", "للجنسين", "صيفي"],
+            ["Black Opium Over Red", "Yves Saint Laurent", "نسائي", "شتوي"],
+            ["Jeu d'Amour l'Elixir", "Kenzo", "نسائي", "خريفي"],
+            ["Coeur Fou", "Givenchy", "للجنسين", "ربيعي"],
+            ["Passion Women", "SDK Collection", "نسائي", "ربيعي"],
+            ["Gris Velvet", "SDK Collection", "للجنسين", "خريفي"],
+            ["Datura Noir", "Serge Lutens", "نسائي", "شتوي"],
+            ["Le Jardin de Monsieur Li", "Hermes", "للجنسين", "صيفي"],
+            ["Bleu de Chanel Le Parfum", "Chanel", "رجالي", "يصلح لكل الأجواء"],
+            ["MYSLF", "Yves Saint Laurent", "رجالي", "يصلح لكل الأجواء"],
+            ["Egoiste Platinum", "Chanel", "رجالي", "صيفي"],
+            ["Guidance", "Amouage", "للجنسين", "خريفي"],
+            ["Comete", "Chanel", "نسائي", "ربيعي"],
+            ["La Vie Est Belle", "Lancome", "نسائي", "شتوي"],
+            ["Lucky Candy", "Montale", "نسائي", "شتوي"],
+            ["Declaration", "Cartier", "رجالي", "خريفي"],
+            ["Azzaro Pour Homme", "Azzaro", "رجالي", "خريفي"],
+            ["Coco Vanille", "Mancera", "نسائي", "صيفي"],
+            ["Reflection", "Amouage", "رجالي", "يصلح لكل الأجواء"],
+            ["One and Only", "Gissah", "للجنسين", "يصلح لكل الأجواء"],
+            ["Scandal Pour Homme", "Jean Paul Gaultier", "رجالي", "شتوي"],
+            ["Gypsy Water", "Byredo", "للجنسين", "ربيعي"],
+            ["Interlude Black Iris", "Amouage", "رجالي", "شتوي"],
+            ["Renaissance", "Xerjoff", "للجنسين", "صيفي"],
+            ["Boss Orange", "Hugo Boss", "رجالي", "ربيعي"],
+            ["La Lune 18", "Dolce & Gabbana", "نسائي", "ربيعي"],
+            ["Delina La Rosee", "Parfums de Marly", "نسائي", "ربيعي"],
+            ["Lost Cherry", "Tom Ford", "للجنسين", "شتوي"],
+            ["Million Gold", "Rabanne", "رجالي", "يصلح لكل الأجواء"],
+            ["Gentleman Pour Homme", "Givenchy", "رجالي", "خريفي"],
+            ["Good Girl", "Carolina Herrera", "نسائي", "شتوي"],
+            ["Madawi", "Arabian Oud", "للجنسين", "يصلح لكل الأجواء"],
+            ["Feu Patchouli", "SDK Collection", "للجنسين", "خريفي"],
+            ["الورد الأبيض الممتاز", "SDK Collection", "نسائي", "ربيعي"],
+            ["Strong Me", "Paco Rabanne", "للجنسين", "شتوي"],
+            ["Gentleman Society", "Givenchy", "رجالي", "خريفي"],
+            ["Musk Santal 34", "Kayali", "للجنسين", "يصلح لكل الأجواء"],
+            ["Boss Bottled Elixir", "Hugo Boss", "رجالي", "شتوي"],
+            ["Stronger With You Le Parfum", "Emporio Armani", "رجالي", "شتوي"],
+            ["La Bomba", "Carolina Herrera", "نسائي", "يصلح لكل الأجواء"],
+            ["Boss Bottled Beyond", "Hugo Boss", "رجالي", "خريفي"],
+            ["سلطان العطور", "SDK Collection", "رجالي", "شتوي"],
+            ["Eau Sauvage Cologne", "Dior", "رجالي", "صيفي"],
+            ["Royal Night", "Dolce & Gabbana", "رجالي", "شتوي"],
+            ["Luminous Night", "Dolce & Gabbana", "رجالي", "شتوي"],
+            ["K by Dolce & Gabbana Intense", "Dolce & Gabbana", "رجالي", "خريفي"],
+            ["Twilly d'Hermes", "Hermes", "نسائي", "ربيعي"],
+            ["نفحات الورد", "SDK Collection", "نسائي", "ربيعي"],
+            ["Miss Dior Rose N'Roses", "Dior", "نسائي", "ربيعي"],
+            ["Power of You", "Emporio Armani", "نسائي", "يصلح لكل الأجواء"],
+            ["Silver Mountain Water", "Creed", "للجنسين", "صيفي"],
+            ["Eros Energy", "Versace", "رجالي", "صيفي"],
+            ["Hardcore Rose", "Fragrance Du Bois", "للجنسين", "خريفي"],
+            ["Yara Candy", "Lattafa", "نسائي", "صيفي"],
+            ["Y Le Parfum", "Yves Saint Laurent", "رجالي", "شتوي"],
+            ["Vanilla Royale Sugared Patchouli", "Kayali", "للجنسين", "شتوي"],
+            ["Urban Journey", "Hugo Boss", "رجالي", "يصلح لكل الأجواء"],
+            ["Yum Pistachio Gelato", "Kayali", "نسائي", "ربيعي"],
+            ["Amirat El Arab", "SDK Collection", "نسائي", "يصلح لكل الأجواء"],
+            ["Polo Sport", "Ralph Lauren", "رجالي", "صيفي"],
+            ["Ruby Rush", "Paris Hilton", "نسائي", "ربيعي"],
+            ["Booster", "Lacoste", "رجالي", "صيفي"],
+            ["Chrome", "Azzaro", "رجالي", "صيفي"],
+            ["Lovefest Burning Cherry", "Kayali", "للجنسين", "خريفي"],
+            ["Boss Bottled", "Hugo Boss", "رجالي", "يصلح لكل الأجواء"],
+            ["Y Elixir", "Yves Saint Laurent", "رجالي", "شتوي"],
+            ["Olympea", "Rabanne", "نسائي", "يصلح لكل الأجواء"],
+            ["Boss Unlimited", "Hugo Boss", "رجالي", "صيفي"],
+            ["Idole", "Lancome", "نسائي", "ربيعي"],
+            ["دارج", "الرصاصي", "رجالي", "يصلح لكل الأجواء"],
+            ["Good Fortune", "Viktor&Rolf", "نسائي", "ربيعي"],
+            ["Terre d'Hermes", "Hermes", "رجالي", "يصلح لكل الأجواء"],
+            ["Mr. Burberry Element", "Burberry", "رجالي", "صيفي"],
+            ["Declaration L'Eau", "Cartier", "رجالي", "صيفي"],
+            ["Magic Jazera", "SDK Collection", "للجنسين", "يصلح لكل الأجواء"],
+            ["Le Male On Board", "Jean Paul Gaultier", "رجالي", "صيفي"],
+            ["Boss Bottled Marine", "Hugo Boss", "رجالي", "صيفي"],
+            ["Chance", "Chanel", "نسائي", "ربيعي"],
+            ["Her", "Burberry", "نسائي", "ربيعي"],
+            ["لوفلي", "SJP", "نسائي", "يصلح لكل الأجواء"],
+            ["Soleil Neige", "Tom Ford", "للجنسين", "شتوي"],
+            ["Acqua di Gio", "Giorgio Armani", "رجالي", "صيفي"],
+            ["Mon Paris", "Yves Saint Laurent", "نسائي", "ربيعي"],
+            ["Santal Royal", "Guerlain", "للجنسين", "شتوي"],
+            ["Invictus Legend", "Rabanne", "رجالي", "صيفي"],
+            ["مسك التفاح", "SDK Collection", "نسائي", "صيفي"],
+            ["Oudgasm Smoky Oud", "Kayali", "للجنسين", "شتوي"],
+            ["Majestic Oud", "SDK Collection", "رجالي", "شتوي"],
+            ["Oudgasm Vanilla Oud", "Kayali", "للجنسين", "شتوي"],
+            ["Khamrah Qahwa", "Lattafa", "للجنسين", "شتوي"],
+            ["Cassili", "Parfums de Marly", "نسائي", "ربيعي"],
+            ["1 Million Elixir", "Rabanne", "رجالي", "شتوي"],
+            ["Light Blue Eau Intense", "Dolce & Gabbana", "للجنسين", "صيفي"],
+            ["The Only One", "Dolce & Gabbana", "نسائي", "خريفي"],
+            ["La Favorite", "Jean Paul Gaultier", "نسائي", "ربيعي"],
+            ["Guilty Elixir", "Gucci", "رجالي", "شتوي"],
+            ["Drakkar Noir", "Guy Laroche", "رجالي", "خريفي"],
+            ["Dior Homme Intense", "Dior", "رجالي", "شتوي"],
+            ["Acqua di Gio Profondo", "Giorgio Armani", "رجالي", "صيفي"],
+            ["Gucci Oud", "Gucci", "للجنسين", "شتوي"],
+            ["Invictus Victory Elixir", "Rabanne", "رجالي", "شتوي"],
+            ["Le Male Le Parfum", "Jean Paul Gaultier", "رجالي", "شتوي"],
+            ["My Way", "Giorgio Armani", "نسائي", "ربيعي"],
+            ["Gentleman Eau de Parfum Boisee", "Givenchy", "رجالي", "خريفي"],
+            ["Le Male Elixir Absolu", "Jean Paul Gaultier", "رجالي", "شتوي"],
+            ["Yes I Am", "Cacharel", "نسائي", "شتوي"],
+            ["Signature", "Montblanc", "نسائي", "يصلح لكل الأجواء"],
+            ["Oxygene", "Lanvin", "نسائي", "صيفي"],
+            ["Zara Rose", "Zara", "نسائي", "ربيعي"],
+            ["Eros", "Versace", "رجالي", "يصلح لكل الأجواء"],
+            ["Black XS L'Exces", "Rabanne", "رجالي", "شتوي"],
+            ["Zara Orchid", "Zara", "نسائي", "ربيعي"],
+            ["Musk Al Tahara", "SDK Collection", "نسائي", "يصلح لكل الأجواء"],
+            ["Silver Black", "Azzaro", "رجالي", "خريفي"],
+            ["Ultra Male", "Jean Paul Gaultier", "رجالي", "شتوي"],
+            ["Jaguar Classic Black", "Jaguar", "رجالي", "يصلح لكل الأجواء"],
+            ["Plein Soleil", "Yves Rocher", "نسائي", "ربيعي"],
+            ["Le Male Elixir", "Jean Paul Gaultier", "رجالي", "شتوي"],
+            ["Blossom", "Jimmy Choo", "نسائي", "ربيعي"],
+            ["Fahrenheit", "Dior", "رجالي", "شتوي"],
+            ["Coco Mademoiselle", "Chanel", "نسائي", "يصلح لكل الأجواء"],
+            ["Reine de Nuit", "Byredo", "للجنسين", "شتوي"],
+            ["Stronger With You Absolutely", "Emporio Armani", "رجالي", "شتوي"],
+            ["Very Sexy", "Victoria's Secret", "نسائي", "خريفي"],
+            ["Boss Bottled Pacific", "Hugo Boss", "رجالي", "صيفي"],
+            ["Wonder Rose Obsession", "Zara", "نسائي", "ربيعي"],
+            ["Vanilla 28", "Kayali", "للجنسين", "شتوي"],
+            ["L'Interdit Absolu", "Givenchy", "نسائي", "شتوي"],
+            ["Casablanca", "Swiss Arabian", "للجنسين", "شتوي"],
+            ["Explorer Platinum", "Montblanc", "رجالي", "يصلح لكل الأجواء"],
+            ["Gucci Bloom", "Gucci", "نسائي", "ربيعي"],
+            ["Very Irresistible", "Givenchy", "نسائي", "ربيعي"],
+            ["Hugo Reflective", "Hugo Boss", "رجالي", "صيفي"],
+            ["Bois Pacifique", "Tom Ford", "رجالي", "خريفي"],
+            ["Empyrean", "Xerjoff", "للجنسين", "شتوي"],
+            ["Devotion Intense", "Dolce & Gabbana", "نسائي", "شتوي"],
+            ["My Burberry", "Burberry", "نسائي", "خريفي"],
+            ["My Way Nectar", "Giorgio Armani", "نسائي", "ربيعي"],
+            ["L'Instant de Guerlain", "Guerlain", "رجالي", "شتوي"],
+            ["Explorer Ultra Blue", "Montblanc", "رجالي", "صيفي"],
+            ["Oud Immortel", "Byredo", "للجنسين", "خريفي"],
+            ["Le Beau", "Jean Paul Gaultier", "رجالي", "صيفي"],
+            ["Vanille Fatale", "Tom Ford", "للجنسين", "شتوي"],
+            ["Si", "Giorgio Armani", "نسائي", "يصلح لكل الأجواء"],
+            ["Myrrhe Mystere", "Tom Ford", "للجنسين", "شتوي"],
+            ["ليلة العمر", "SDK Collection", "للجنسين", "يصلح لكل الأجواء"],
+            ["Chance Eau Tendre", "Chanel", "نسائي", "ربيعي"],
+            ["Boss Bottled Triumph Elixir", "Hugo Boss", "رجالي", "شتوي"],
+            ["L'Imperatrice", "Dolce & Gabbana", "نسائي", "صيفي"],
+            ["Pi", "Givenchy", "رجالي", "شتوي"],
+            ["سحر الكلام", "SDK Collection", "للجنسين", "يصلح لكل الأجواء"],
+            ["El Bahr", "Amouage", "للجنسين", "صيفي"],
+            ["Born in Roma", "Valentino", "للجنسين", "يصلح لكل الأجواء"],
+            ["Godolphin", "Parfums de Marly", "رجالي", "شتوي"],
+            ["Happy", "Clinique", "نسائي", "صيفي"],
+            ["Soft", "Al-Rehab", "نسائي", "يصلح لكل الأجواء"],
+            ["Polo Red", "Ralph Lauren", "رجالي", "خريفي"],
+            ["عود مود", "SDK Collection", "للجنسين", "شتوي"],
+            ["Yum Boujee Marshmallow 81", "Kayali", "نسائي", "شتوي"],
+            ["D Red", "Diesel", "رجالي", "يصلح لكل الأجواء"],
+            ["No. 5 Limited", "Chanel", "نسائي", "يصلح لكل الأجواء"],
+            ["Kouros", "Yves Saint Laurent", "رجالي", "خريفي"],
+            ["Sculpture", "Nikos", "رجالي", "صيفي"],
+            ["The Scent Magnetic", "Hugo Boss", "رجالي", "شتوي"],
+            ["حريم السلطان", "SDK Collection", "نسائي", "يصلح لكل الأجواء"],
+            ["Bamboo", "Gucci", "نسائي", "ربيعي"],
+            ["مسك عدن", "SDK Collection", "للجنسين", "يصلح لكل الأجواء"],
+            ["Sundays in Rio", "Escada", "نسائي", "صيفي"],
+            ["Lacoste Noir", "Lacoste", "رجالي", "خريفي"],
+            ["Paradoxe Sweet Chemistry", "Prada", "نسائي", "ربيعي"],
+            ["Phantom in Red", "Rabanne", "رجالي", "شتوي"],
+            ["Scandal Absolu", "Jean Paul Gaultier", "نسائي", "شتوي"],
+            ["Chloe", "Chloe", "نسائي", "ربيعي"],
+            ["Fan Your Flames X", "Nishane", "للجنسين", "شتوي"],
+            ["Friend", "SDK Collection", "رجالي", "يصلح لكل الأجواء"],
+            ["Energized", "Lacoste", "رجالي", "صيفي"],
+            ["Bad Boy", "Carolina Herrera", "رجالي", "شتوي"],
+            ["Desire Blue", "Dunhill", "رجالي", "صيفي"],
+            ["Allure Homme Sport", "Chanel", "رجالي", "صيفي"],
+            ["Very Sexy Sea", "Victoria's Secret", "نسائي", "صيفي"],
+            ["Hugo Classic", "Hugo Boss", "رجالي", "يصلح لكل الأجواء"],
+            ["Aqua Media Cologne Forte", "Maison Francis Kurkdjian", "للجنسين", "صيفي"],
+            ["Armani Code Elixir", "Giorgio Armani", "رجالي", "شتوي"],
+            ["The One For Women", "Dolce & Gabbana", "نسائي", "خريفي"],
+            ["Narciso Poudree", "Narciso Rodriguez", "نسائي", "يصلح لكل الأجواء"],
+            ["Irresistible", "Givenchy", "نسائي", "ربيعي"],
+            ["Phantom Le Parfum", "Rabanne", "رجالي", "شتوي"],
+            ["Asad Zanzibar", "Lattafa", "رجالي", "صيفي"],
+            ["Narciso Rodriguez For Her", "Narciso Rodriguez", "نسائي", "يصلح لكل الأجواء"],
+            ["La Nuit Tresor", "Lancome", "نسائي", "شتوي"],
+            ["Paradoxe", "Prada", "نسائي", "يصلح لكل الأجواء"],
+            ["Sunjava Black", "Franck Olivier", "رجالي", "يصلح لكل الأجواء"],
+            ["Miss Dior Cherie", "Dior", "نسائي", "ربيعي"],
+            ["Versace Pour Homme", "Versace", "رجالي", "صيفي"],
+            ["Yara Elixir", "Lattafa", "نسائي", "شتوي"],
+            ["Nautica Voyage", "Nautica", "رجالي", "صيفي"],
+            ["Miss Dior Blooming Bouquet", "Dior", "نسائي", "ربيعي"],
+            ["Cool Water", "Davidoff", "رجالي", "صيفي"],
+            ["1 Million Lucky", "Rabanne", "رجالي", "خريفي"],
+            ["مخلط ملكي", "SDK Collection", "للجنسين", "شتوي"],
+            ["Lovely", "Sarah Jessica Parker", "نسائي", "يصلح لكل الأجواء"]
+        ];
+
+        const DEFAULT_PERFUMES = RAW_LIST.map((item, idx) => {
+            const notes = inferNotesAndFamily(item[0], item[1], item[2], item[3]);
+            return {
+                id: idx + 1,
+                name: item[0],
+                brand: item[1],
+                gender: item[2],
+                season: item[3],
+                family: notes.f,
+                topNotes: notes.t,
+                heartNotes: notes.h,
+                baseNotes: notes.b,
+                size: '50ml',
+                price: 0 // Hidden by default
+            };
+        });
+
+        const STORAGE_KEY = 'sdk_perfume_catalog_v3';
+        const SETTINGS_KEY = 'sdk_perfume_settings_v3';
+        const WHATSAPP_NUMBER = '213666028524';
+        const PAGE_SIZE = 24;
+
+        let perfumes = [];
+        let showPrices = false;
+        let currentFiltered = [];
+        let visibleCount = PAGE_SIZE;
+        let pendingDeleteId = null;
+        let currentDetailPerfume = null;
+        let selectedDetailSize = '50ml';
+
+        function initApp() {
+            const savedPerfumes = localStorage.getItem(STORAGE_KEY);
+            if (savedPerfumes) {
+                try {
+                    perfumes = JSON.parse(savedPerfumes);
+                } catch (e) {
+                    perfumes = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
+                }
+            } else {
+                perfumes = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
+                savePerfumes();
+            }
+
+            const savedSettings = localStorage.getItem(SETTINGS_KEY);
+            if (savedSettings) {
+                try {
+                    const settings = JSON.parse(savedSettings);
+                    showPrices = Boolean(settings.showPrices);
+                } catch (e) {
+                    showPrices = false;
+                }
+            }
+
+            document.getElementById('showPricesToggle').checked = showPrices;
+            updatePriceIndicator();
+            updateStats();
+            applyFilters();
+        }
+
+        function savePerfumes() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(perfumes));
+            updateStats();
+        }
+
+        function saveSettings() {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify({ showPrices }));
+            updatePriceIndicator();
+            renderGrid(currentFiltered, false);
+        }
+
+        function togglePricesVisibility() {
+            showPrices = document.getElementById('showPricesToggle').checked;
+            saveSettings();
+            showToast(showPrices ? 'تم إظهار الأسعار في الموقع' : 'تم إخفاء الأسعار (السعر عند الطلب)');
+        }
+
+        function updatePriceIndicator() {
+            const el = document.getElementById('priceModeIndicator');
+            if (showPrices) {
+                el.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-royal-100 text-royal-600 border border-royal-300';
+                el.innerHTML = '<i class="fa-solid fa-eye ml-1"></i> الأسعار ظاهرة للزبائن';
+            } else {
+                el.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-obsidian text-royal-300 border border-royal-400/30';
+                el.innerHTML = '<i class="fa-solid fa-eye-slash ml-1"></i> الأسعار مخفية حالياً';
+            }
+        }
+
+        function resetToDefaultData() {
+            perfumes = JSON.parse(JSON.stringify(DEFAULT_PERFUMES));
+            savePerfumes();
+            renderAdminTable();
+            applyFilters();
+            showToast('تمت استعادة القائمة الأصلية بنجاح');
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').textContent = perfumes.length;
+            document.getElementById('stat-men').textContent = perfumes.filter(p => p.gender === 'رجالي').length;
+            document.getElementById('stat-women').textContent = perfumes.filter(p => p.gender === 'نسائي').length;
+            document.getElementById('stat-unisex').textContent = perfumes.filter(p => p.gender === 'للجنسين').length;
+        }
+
+        function getFormattedPrice(price) {
+            if (!showPrices || !price || Number(price) <= 0) {
+                return 'السعر عند الطلب';
+            }
+            return Number(price).toLocaleString('ar-DZ') + ' د.ج';
+        }
+
+        function getSeasonBadge(season) {
+            switch (season) {
+                case 'صيفي': return { icon: '☀️', cls: 'bg-amber-50 text-amber-700 border-amber-200' };
+                case 'شتوي': return { icon: '❄️', cls: 'bg-sky-50 text-sky-700 border-sky-200' };
+                case 'خريفي': return { icon: '🍂', cls: 'bg-orange-50 text-orange-700 border-orange-200' };
+                case 'ربيعي': return { icon: '🌸', cls: 'bg-pink-50 text-pink-700 border-pink-200' };
+                case 'يصلح لكل الأجواء': return { icon: '✨', cls: 'bg-royal-50 text-royal-600 border-royal-300' };
+                default: return { icon: '✨', cls: 'bg-gray-50 text-gray-700 border-gray-200' };
+            }
+        }
+
+        function getGenderBadge(gender) {
+            switch (gender) {
+                case 'رجالي': return { icon: 'fa-mars', cls: 'bg-obsidian/90 text-royal-400 border border-royal-400/30' };
+                case 'نسائي': return { icon: 'fa-venus', cls: 'bg-rose-50 text-rose-700 border border-rose-200' };
+                default: return { icon: 'fa-venus-mars', cls: 'bg-royal-50 text-royal-600 border border-royal-200' };
+            }
+        }
+
+        function applyFilters() {
+            const term = document.getElementById('searchInput').value.trim().toLowerCase();
+            const gender = document.getElementById('genderFilter').value;
+            const season = document.getElementById('seasonFilter').value;
+
+            currentFiltered = perfumes.filter(p => {
+                const matchSearch = !term ||
+                    p.name.toLowerCase().includes(term) ||
+                    p.brand.toLowerCase().includes(term) ||
+                    (p.topNotes && p.topNotes.toLowerCase().includes(term)) ||
+                    (p.heartNotes && p.heartNotes.toLowerCase().includes(term)) ||
+                    (p.baseNotes && p.baseNotes.toLowerCase().includes(term));
+                const matchGender = gender === 'all' || p.gender === gender;
+                const matchSeason = season === 'all' || p.season === season;
+                return matchSearch && matchGender && matchSeason;
+            });
+
+            visibleCount = PAGE_SIZE;
+            updateQuickSeasonPills(season);
+            renderGrid(currentFiltered, true);
+        }
+
+        function loadMoreItems() {
+            visibleCount += PAGE_SIZE;
+            renderGrid(currentFiltered, false);
+        }
+
+        function setQuickSeason(season) {
+            document.getElementById('seasonFilter').value = season;
+            applyFilters();
+        }
+
+        function updateQuickSeasonPills(active) {
+            document.querySelectorAll('.season-pill').forEach(btn => {
+                if (btn.dataset.season === active) {
+                    btn.className = 'season-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-royal-400 transition shadow-sm';
+                } else {
+                    btn.className = 'season-pill px-3.5 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-700 hover:bg-royal-100 transition';
+                }
+            });
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('genderFilter').value = 'all';
+            document.getElementById('seasonFilter').value = 'all';
+            applyFilters();
+        }
+
+        function renderGrid(list) {
+            const grid = document.getElementById('perfumesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+            document.getElementById('resultsCount').textContent = `(${list.length})`;
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                loadMoreWrapper.classList.add('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const slice = list.slice(0, visibleCount);
+            slice.forEach(p => {
+                const sBadge = getSeasonBadge(p.season);
+                const gBadge = getGenderBadge(p.gender);
+                const famStyle = FAMILY_STYLES[p.family] || FAMILY_STYLES.woody;
+                const priceText = getFormattedPrice(p.price);
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl border border-royal-200/70 overflow-hidden card-hover flex flex-col cursor-pointer group';
+                card.onclick = () => openDetailsModal(p.id);
+
+                card.innerHTML = `
+                    <div class="relative h-40 bg-gradient-to-br ${famStyle.bg} flex items-center justify-center p-3 overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded-lg text-[10px] font-bold flex items-center gap-1 ${gBadge.cls}">
+                            <i class="fa-solid ${gBadge.icon}"></i> ${p.gender}
+                        </span>
+                        <span class="absolute bottom-2.5 left-3 px-2 py-0.5 rounded-md bg-white/10 text-gray-200 text-[10px] border border-white/10 backdrop-blur-sm">
+                            ${p.size || '50ml'}
+                        </span>
+                        ${renderBottleSVG(p.family, 'w-20 h-24')}
+                    </div>
+
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-serif font-bold text-royal-500 uppercase tracking-wider truncate">${p.brand}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${sBadge.cls} whitespace-nowrap">
+                                    ${sBadge.icon} ${p.season}
+                                </span>
+                            </div>
+                            <h4 class="text-base font-extrabold text-obsidian leading-snug group-hover:text-royal-500 transition mb-2">${p.name}</h4>
+                            
+                            <!-- Mini Notes Preview -->
+                            <div class="text-[11px] text-gray-500 bg-cream/80 rounded-xl p-2 border border-gray-100 leading-relaxed line-clamp-2">
+                                <span class="text-royal-600 font-bold"><i class="fa-solid fa-seedling ml-1"></i>النوتات:</span>
+                                ${p.topNotes}، ${p.baseNotes}
+                            </div>
+                        </div>
+
+                        <div class="pt-3 mt-3 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-[11px] text-gray-400 font-medium">${famStyle.label}</span>
+                            <span class="text-xs font-extrabold ${showPrices && p.price > 0 ? 'text-royal-600' : 'text-obsidian bg-royal-50 px-2.5 py-1 rounded-lg border border-royal-200'}">
+                                ${priceText}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (list.length > visibleCount) {
+                loadMoreWrapper.classList.remove('hidden');
+            } else {
+                loadMoreWrapper.classList.add('hidden');
+            }
+        }
+
+        // Details Modal
+        function openDetailsModal(id) {
+            const p = perfumes.find(item => item.id === id);
+            if (!p) return;
+            currentDetailPerfume = p;
+            selectedDetailSize = p.size || '50ml';
+
+            const sBadge = getSeasonBadge(p.season);
+            const famStyle = FAMILY_STYLES[p.family] || FAMILY_STYLES.woody;
+
+            document.getElementById('detailHeroBg').className = `bg-gradient-to-br ${famStyle.bg} text-cream p-7 text-center relative border-b border-royal-400/30`;
+            document.getElementById('detailBottleContainer').innerHTML = renderBottleSVG(p.family, 'w-24 h-28');
+            document.getElementById('detailName').textContent = p.name;
+            document.getElementById('detailBrand').textContent = p.brand;
+            document.getElementById('detailGenderBadge').textContent = p.gender;
+            document.getElementById('detailSeasonBadge').textContent = `${sBadge.icon} ${p.season}`;
+            document.getElementById('detailFamilyBadge').textContent = famStyle.label;
+            document.getElementById('detailTopNotes').textContent = p.topNotes || 'برغموت، حمضيات منعشة';
+            document.getElementById('detailHeartNotes').textContent = p.heartNotes || 'أزهار بيضاء، توابل ناعمة';
+            document.getElementById('detailBaseNotes').textContent = p.baseNotes || 'عنبر، مسك، أخشاب دافئة';
+
+            updateDetailSizeAndWhatsapp();
+
+            document.getElementById('detailEditBtn').onclick = () => {
+                closeDetailsModal();
+                openPerfumeFormModal(p.id);
+            };
+
+            document.getElementById('detailsModal').classList.remove('hidden');
+        }
+
+        function selectDetailSize(sz) {
+            selectedDetailSize = sz;
+            updateDetailSizeAndWhatsapp();
+        }
+
+        function updateDetailSizeAndWhatsapp() {
+            if (!currentDetailPerfume) return;
+            const p = currentDetailPerfume;
+            const priceText = getFormattedPrice(p.price);
+
+            document.getElementById('detailPrice').textContent = priceText;
+            document.querySelectorAll('.size-opt').forEach(btn => {
+                if (btn.dataset.size === selectedDetailSize) {
+                    btn.className = 'size-opt px-3 py-1 rounded-lg text-xs font-bold border border-obsidian bg-obsidian text-royal-400 transition';
+                } else {
+                    btn.className = 'size-opt px-3 py-1 rounded-lg text-xs font-bold border border-gray-300 bg-white text-gray-700 hover:border-royal-400 transition';
+                }
+            });
+
+            const waMessage = `مرحباً SDK PERFUME، أود طلب عطر:\nالاسم: ${p.name}\nالشركة: ${p.brand}\nالحجم المختار: ${selectedDetailSize}\nالسعر: ${priceText}`;
+            document.getElementById('detailWhatsappBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+        }
+
+        function closeDetailsModal() {
+            document.getElementById('detailsModal').classList.add('hidden');
+        }
+
+        // Admin Dashboard Modal
+        function openAdminDashboard() {
+            renderAdminTable();
+            document.getElementById('adminDashboardModal').classList.remove('hidden');
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.add('hidden');
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            const term = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+            tbody.innerHTML = '';
+
+            const filtered = perfumes.filter(p => !term || p.name.toLowerCase().includes(term) || p.brand.toLowerCase().includes(term));
+
+            filtered.slice(0, 120).forEach(p => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-cream/60 transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-2">
+                        <div class="font-bold text-obsidian">${p.name}</div>
+                        <div class="text-xs text-royal-500 font-serif">${p.brand}</div>
+                    </td>
+                    <td class="py-3 px-2 text-xs text-gray-600">
+                        <span class="block font-bold">${p.gender}</span>
+                        <span>${p.season}</span>
+                    </td>
+                    <td class="py-3 px-2">
+                        <select onchange="quickUpdateField(${p.id}, 'size', this.value)" class="px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-bold focus:outline-none focus:border-royal-400">
+                            <option value="30ml" ${p.size === '30ml' ? 'selected' : ''}>30ml</option>
+                            <option value="50ml" ${p.size === '50ml' ? 'selected' : ''}>50ml</option>
+                            <option value="100ml" ${p.size === '100ml' ? 'selected' : ''}>100ml</option>
+                        </select>
+                    </td>
+                    <td class="py-3 px-2">
+                        <input type="number" min="0" value="${p.price || ''}" placeholder="عند الطلب" onchange="quickUpdateField(${p.id}, 'price', Number(this.value))" class="w-24 px-2 py-1 bg-white border border-gray-200 rounded-lg text-xs font-bold focus:outline-none focus:border-royal-400">
+                    </td>
+                    <td class="py-3 px-2 text-center">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openPerfumeFormModal(${p.id})" class="w-8 h-8 rounded-lg bg-obsidian text-royal-400 hover:bg-charcoal transition flex items-center justify-center" title="تعديل">
+                                <i class="fa-solid fa-pen text-xs"></i>
+                            </button>
+                            <button onclick="promptDelete(${p.id})" class="w-8 h-8 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 transition flex items-center justify-center" title="حذف">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function quickUpdateField(id, field, value) {
+            const item = perfumes.find(p => p.id === id);
+            if (!item) return;
+            item[field] = value;
+            savePerfumes();
+            renderGrid(currentFiltered);
+            showToast('تم حفظ التعديل تلقائياً');
+        }
+
+        // Add/Edit Form Modal
+        function openPerfumeFormModal(editId = null) {
+            const form = document.getElementById('perfumeForm');
+            form.reset();
+            document.getElementById('editPerfumeId').value = '';
+
+            if (editId) {
+                const p = perfumes.find(item => item.id === editId);
+                if (!p) return;
+                document.getElementById('formModalTitle').textContent = 'تعديل بيانات العطر والنوتات';
+                document.getElementById('editPerfumeId').value = p.id;
+                document.getElementById('inputName').value = p.name;
+                document.getElementById('inputBrand').value = p.brand;
+                document.getElementById('inputSize').value = p.size || '50ml';
+                document.getElementById('inputPrice').value = p.price || '';
+                document.getElementById('inputGender').value = p.gender;
+                document.getElementById('inputSeason').value = p.season;
+                document.getElementById('inputTopNotes').value = p.topNotes || '';
+                document.getElementById('inputHeartNotes').value = p.heartNotes || '';
+                document.getElementById('inputBaseNotes').value = p.baseNotes || '';
+            } else {
+                document.getElementById('formModalTitle').textContent = 'إضافة عطر جديد';
+            }
+
+            document.getElementById('perfumeFormModal').classList.remove('hidden');
+        }
+
+        function closePerfumeFormModal() {
+            document.getElementById('perfumeFormModal').classList.add('hidden');
+        }
+
+        function savePerfumeForm(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('editPerfumeId').value;
+            const name = document.getElementById('inputName').value.trim();
+            const brand = document.getElementById('inputBrand').value.trim();
+            const gender = document.getElementById('inputGender').value;
+            const season = document.getElementById('inputSeason').value;
+            const inferred = inferNotesAndFamily(name, brand, gender, season);
+
+            const data = {
+                id: idVal ? Number(idVal) : Date.now(),
+                name,
+                brand,
+                size: document.getElementById('inputSize').value,
+                price: Number(document.getElementById('inputPrice').value) || 0,
+                gender,
+                season,
+                family: inferred.f,
+                topNotes: document.getElementById('inputTopNotes').value.trim() || inferred.t,
+                heartNotes: document.getElementById('inputHeartNotes').value.trim() || inferred.h,
+                baseNotes: document.getElementById('inputBaseNotes').value.trim() || inferred.b
+            };
+
+            if (idVal) {
+                const idx = perfumes.findIndex(p => p.id === Number(idVal));
+                if (idx !== -1) perfumes[idx] = data;
+                showToast('تم تحديث العطر بنجاح');
+            } else {
+                perfumes.unshift(data);
+                showToast('تمت إضافة العطر الجديد بنجاح');
+            }
+
+            savePerfumes();
+            renderAdminTable();
+            applyFilters();
+            closePerfumeFormModal();
+        }
+
+        // Delete Flow
+        function promptDelete(id) {
+            pendingDeleteId = id;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            pendingDeleteId = null;
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        document.getElementById('confirmDeleteBtn').onclick = () => {
+            if (pendingDeleteId !== null) {
+                perfumes = perfumes.filter(p => p.id !== pendingDeleteId);
+                savePerfumes();
+                renderAdminTable();
+                applyFilters();
+                showToast('تم حذف العطر بنجاح');
+            }
+            closeConfirmModal();
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
